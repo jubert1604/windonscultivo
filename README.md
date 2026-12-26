@@ -1,2 +1,0 @@
-# windonscultivo
-cultivo para windons
