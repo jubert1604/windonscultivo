@@ -1,4 +1,4 @@
-BroteVivo 6.9 para Windows 11
+BroteVivo 7.0 para Windows 11
 
 1. Descomprime este ZIP.
 2. En tu repositorio de GitHub, sube las carpetas "windows" y ".github"
@@ -6,7 +6,7 @@ BroteVivo 6.9 para Windows 11
    Si ya tienes ".github/workflows", el archivo nuevo se suma a los que hay.
 3. Entra en la pestaña Actions > "Crear EXE de Windows" > Run workflow.
 4. Cuando termine en verde, abre esa ejecución y descarga "BroteVivo-Windows".
-5. Descomprime y abre BroteVivo-6.9.exe. No necesita instalación.
+5. Descomprime y ejecuta BroteVivo-Instalar-7.0.exe. Se instala solo.
 
 - Si Windows muestra "Windows protegió su PC", es porque el programa no está
   firmado: Más información > Ejecutar de todas formas.
