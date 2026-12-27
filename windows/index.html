@@ -1039,7 +1039,7 @@
 
     let state = null;
     // Permite que el código del agente use window.state.
-    Object.defineProperty(window,'state',{configurable:true,get:()=>state,set:v=>{state=v}});
+    Object.defineProperty(window,'state',{configurable:true,get:()=>state});
     function loadState() {
       let raw = null;
       try { raw = localStorage.getItem(STORAGE_KEY); }
@@ -1105,6 +1105,8 @@
     let newerDataLocked = false;
 
     function saveState() {
+      // Nunca sobrescribir los datos si todavía no se han cargado.
+      if (!state || !Array.isArray(state.plants)) return false;
       if (newerDataLocked) return false;
       try {
         state.schemaVersion = DATA_SCHEMA_VERSION;
@@ -5171,6 +5173,8 @@ let historial=[], ocupado=false, usado='';
 const plano=h=>h.map(c=>({role:c.role,parts:c.parts.filter(p=>!p.thought).map(p=>p.inlineData?p:({text:p.text??(p.functionCall?'[Llamada] '+JSON.stringify(p.functionCall):p.functionResponse?'[Resultado] '+JSON.stringify(p.functionResponse.response):'')}))})).filter(c=>c.parts.some(p=>p.text||p.inlineData));
 
 addEventListener('DOMContentLoaded',()=>{
+  // Una sola vez: desactiva las mejoras antiguas que se ejecutaban antes de cargar los datos.
+  if(!localStorage.getItem('brotevivo_mods_72')){set('mods',get('mods',[]).map(m=>({...m,activo:false})));localStorage.setItem('brotevivo_mods_72','1')}
   if(!SEGURO) get('mods',[]).filter(m=>m.activo).forEach(m=>{try{run(m.codigo)}catch(e){console.error('Mejora fallida:',m.titulo,e)}});
   document.body.insertAdjacentHTML('beforeend',`
 <style>@media(min-width:1024px){#ag-b{right:24px!important;bottom:96px!important}}
