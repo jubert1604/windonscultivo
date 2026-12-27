@@ -1,6 +1,6 @@
 {
   "name": "brotevivo",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "BroteVivo para Windows",
   "author": "BroteVivo",
   "main": "main.js",
@@ -20,7 +20,7 @@
       "icon": "icon.png"
     },
     "nsis": {
-      "artifactName": "BroteVivo-Instalar-7.0.exe"
+      "artifactName": "BroteVivo-Instalar-7.1.exe"
     }
   }
 }

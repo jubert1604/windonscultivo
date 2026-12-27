@@ -29,8 +29,24 @@ function crearVentana() {
     return { action: 'deny' };
   });
 
+  // Conecta el THB1S al abrir y reintenta cada 30 segundos.
+  let reintento = null;
+  win.webContents.on('did-finish-load', () => {
+    const auto = () => win.webContents.executeJavaScript('window.autoTHB1S?.()', true).catch(() => {});
+    clearInterval(reintento); auto(); reintento = setInterval(auto, 30000);
+  });
+  win.on('closed', () => clearInterval(reintento));
+
   win.loadFile(path.join(__dirname, 'index.html'));
 }
 
-app.whenReady().then(crearVentana);
+// Una sola ventana del programa: dos a la vez compiten por los datos guardados.
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on('second-instance', () => {
+    const w = BrowserWindow.getAllWindows()[0];
+    if (w) { if (w.isMinimized()) w.restore(); w.focus(); }
+  });
+  app.whenReady().then(crearVentana);
+}
 app.on('window-all-closed', () => app.quit());
